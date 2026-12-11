@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import dynamic from "next/dynamic";
 import EDFeatureBlock from "@/components/EDFeatureBlock"; // <-- Import added
+import PenileGirthEstimator from '@/components/PenileGirthEstimator';
+import { FaEnvelope, FaCalculator } from "react-icons/fa";
 import {
   FaPlus,
   FaMinus,
@@ -304,29 +306,42 @@ export default function PenisEnlargementClient({
             <span className="flex items-center gap-2"><FaCheckCircle className="text-blue-400"/> From £1149</span>
           </motion.div>
           
-          <motion.div 
+          <motion.div
             custom={4}
             initial="hidden"
             animate={isLoaded ? "visible" : "hidden"}
             variants={fadeUpVariants}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+            className="flex flex-col lg:flex-row gap-4 justify-center items-center"
           >
-            <button 
+            <button
               onClick={() => setIsAssessmentOpen(true)}
-              className="px-8 py-4 w-full sm:w-auto flex items-center justify-center text-sm cursor-pointer bg-white text-[#4041d1] hover:bg-slate-50 rounded-xl font-bold transition-all duration-300 gap-2 shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_25px_rgba(255,255,255,0.3)] active:scale-95 font-inter"
+              className="px-8 py-4 w-full lg:w-auto flex items-center justify-center text-sm cursor-pointer bg-white text-[#4041d1] hover:bg-slate-50 rounded-xl font-bold transition-all duration-300 gap-2 shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_25px_rgba(255,255,255,0.3)] active:scale-95 font-inter"
             >
               Check Suitability
             </button>
-
-            <button 
+          
+            <button
               onClick={handleAction}
               aria-label="Book Consultation"
-              className="px-8 py-4 w-full sm:w-auto flex items-center justify-center text-sm cursor-pointer bg-[#4041d1] hover:bg-[#2a2bb8] text-white rounded-xl font-bold transition-all duration-300 gap-2 shadow-[0_0_20px_rgba(64,65,209,0.3)] hover:shadow-[0_0_25px_rgba(64,65,209,0.5)] active:scale-95 font-inter"
+              className="px-8 py-4 w-full lg:w-auto flex items-center justify-center text-sm cursor-pointer bg-[#4041d1] hover:bg-[#2a2bb8] text-white rounded-xl font-bold transition-all duration-300 gap-2 shadow-[0_0_20px_rgba(64,65,209,0.3)] hover:shadow-[0_0_25px_rgba(64,65,209,0.5)] active:scale-95 font-inter"
             >
-              <FaEnvelope className="w-4 h-4" aria-hidden="true" /> Book Private Consultation
+              <FaEnvelope className="w-4 h-4" aria-hidden="true" />
+              Book Private Consultation
+            </button>
+          
+            <button
+              onClick={() =>
+                document.getElementById("girth-estimator")
+                  ?.scrollIntoView({ behavior: "smooth", block: "start" })
+              }
+              aria-label="Explore Girth Estimator"
+              className="px-8 py-4 w-full lg:w-auto flex items-center justify-center text-sm cursor-pointer border border-white/60 bg-white/10 hover:bg-white/20 text-white rounded-xl font-bold transition-all duration-300 gap-2 active:scale-95 font-inter"
+            >
+              <FaCalculator className="w-4 h-4" aria-hidden="true" />
+              Girth Estimator
             </button>
           </motion.div>
-          
+
           <motion.p
              custom={5}
              initial="hidden"
@@ -1049,6 +1064,8 @@ export default function PenisEnlargementClient({
 
         </div>
       </section>
+
+      <PenileGirthEstimator />
 
      {/* --- PRICING SECTION --- */}
       <section className="py-24 bg-slate-50 font-inter border-t border-slate-200">
