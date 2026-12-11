@@ -7,7 +7,6 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import dynamic from "next/dynamic";
 import EDFeatureBlock from "@/components/EDFeatureBlock"; // <-- Import added
 import PenileGirthEstimator from '@/components/PenileGirthEstimator';
-import { FaEnvelope, FaCalculator } from "react-icons/fa";
 import {
   FaPlus,
   FaMinus,
@@ -18,6 +17,7 @@ import {
   FaExpandArrowsAlt,
   FaShieldAlt,
   FaArrowRight,
+  FaCalculator,
   FaRegClock,       
   FaWalking,  
   FaUserMd,   
